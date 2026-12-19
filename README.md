@@ -1,6 +1,6 @@
-# Gestion des évaluations de stagiaires
+# Internship Evaluation Platform
 
-![CI](https://github.com/nader00001/Gestion-des-evaluations-de-stagiaire/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/nader00001/internship-evaluation-platform/actions/workflows/ci.yml/badge.svg)
 ![Angular](https://img.shields.io/badge/Angular-14-DD0031)
 ![Express](https://img.shields.io/badge/Express-4-000000)
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1)
