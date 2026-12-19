@@ -11,7 +11,7 @@ import { GardGuard } from './gard.guard';
 
 const routes: Routes = [
   {path:'create' , component:CreateComponent},
-  {path:'create/:id' , component:CreateComponent},
+  {path:'create/:id' , component:CreateComponent, canActivate:[GardGuard]},
   {path:'read' , component:ReadComponent , canActivate:[GardGuard]},
   {path:'evaluation' ,component:EvaluationComponent},
   { path : "home" , component:QuestionComponent},

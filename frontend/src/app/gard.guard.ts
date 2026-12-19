@@ -1,39 +1,15 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
-import { Observable } from 'rxjs';
+import { CanActivate, Router, UrlTree } from '@angular/router';
 import { AdminserviceService } from './adminservice.service';
 
+/** Only an authenticated administrator can open the protected pages. */
 @Injectable({
   providedIn: 'root'
 })
 export class GardGuard implements CanActivate {
-  constructor(private schare:AdminserviceService , private route:Router){}
-  canActivate(
-    route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-    return new Promise((resolve,reject)=>{
-            if(this.schare){
-              resolve(true)
-            }
-            else{
-              this.route.navigate(["read"])
-              resolve(false)
-            }
-          });
-        }
-      
-  }
-  
+  constructor(private auth: AdminserviceService, private router: Router) {}
 
-// canActivate(route: ActivatedRouteSnapshot,
-//   state :RouterStateSnapshot):Observable<boolean | UrlTree> |Promise<boolean|UrlTree>| boolean|UrlTree{
-//     return new Promise((resolve,reject)=>{
-//       if(this.schare.islogin()){
-//         resolve(true)
-//       }
-//       else{
-//         this.router.navigate(["read"])
-//         resolve(false)
-//       }
-//     });
-//   }
+  canActivate(): boolean | UrlTree {
+    return this.auth.islogin() ? true : this.router.parseUrl('/admin');
+  }
+}
